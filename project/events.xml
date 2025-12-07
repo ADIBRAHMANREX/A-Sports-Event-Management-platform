@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<events>
+<event id="e1">
+<title>Rangpur Cricket Cup 2025</title>
+<sport>Cricket</sport>
+<starts>2025-12-20</starts>
+<status>upcoming</status>
+</event>
+<event id="e3">
+<title>Badminton Local Open</title>
+<sport>Badminton</sport>
+<starts>2025-12-05</starts>
+<status>ongoing</status>
+</event>
+</events>

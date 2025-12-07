@@ -1,0 +1,170 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rangpur Sports — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Rangpur Sports</h1>
+    <nav>
+      <button id="btn-home" class="nav-btn">Home</button>
+      <button id="btn-events" class="nav-btn">Events</button>
+      <button id="btn-profile" class="nav-btn">My Profile</button>
+      <button id="btn-login" class="nav-btn">Login (OTP)</button>
+      <button id="btn-admin" class="nav-btn">Admin</button>
+
+      <button id="btn-manager" class="nav-btn">Team Manager</button>
+      <button class="btn" onclick="openEvent(${evJS})">Register Team</button>
+      
+
+
+    </nav>
+  </header>
+
+  <main id="app">
+<!-- Admin Page -->
+<section id="admin" class="page">
+  <h2>Admin Dashboard</h2>
+
+  <!-- Create Event -->
+  <div class="card">
+    <h3>Create New Event</h3>
+    <label>Event Name</label>
+    <input id="admin-event-title" class="input" placeholder="Event Title">
+    
+    <label>Sport</label>
+    <input id="admin-event-sport" class="input" placeholder="Cricket, Football, etc">
+    
+    <label>Start Date</label>
+    <input id="admin-event-starts" type="date" class="input">
+    
+    <label>Status</label>
+    <select id="admin-event-status" class="input">
+      <option value="upcoming">Upcoming</option>
+      <option value="ongoing">Ongoing</option>
+      <option value="past">Past</option>
+    </select>
+
+    <button id="admin-create-event" class="btn" style="margin-top:8px">Create Event</button>
+    <p id="admin-event-msg" class="muted"></p>
+  </div>
+
+  <!-- Manage Teams -->
+  <div class="card" style="margin-top:16px">
+    <h3>Manage Teams</h3>
+    <div id="admin-team-list"></div>
+
+  </div>
+<!-- Update Player Performance -->
+<div class="card" style="margin-top:16px">
+  <h3>Update Player Performance</h3>
+
+  <label>Select Event</label>
+  <select id="admin-select-event" class="input">
+    <option value="">--Choose Event--</option>
+  </select>
+
+  <div id="admin-player-performance" style="margin-top:12px"></div>
+
+  <button id="admin-save-performance" class="btn" style="margin-top:8px">Save Performance</button>
+  <p id="admin-performance-msg" class="muted"></p>
+</div>
+
+
+
+</section>
+
+
+    <!-- Home / Overview -->
+    <section id="home" class="page active">
+      <h2>Ongoing & Upcoming Events</h2>
+      <div id="event-list" class="card-grid"></div>
+    </section>
+
+    <!-- Events page -->
+    <section id="events" class="page">
+      <h2>All Events</h2>
+      <div id="all-events" class="card-grid"></div>
+    </section>
+
+    <!-- Profile page -->
+     <!-- Team Registration Page -->
+<section id="team-register" class="page">
+  <h2>Team Registration</h2>
+
+  <div class="card">
+    <label>Event</label>
+    <p id="reg-event-name" class="muted"></p>
+
+    <label>Team Name</label>
+    <input id="reg-team-name" class="input" placeholder="Team Name">
+
+    <label>Manager Name</label>
+    <input id="reg-manager-name" class="input" placeholder="Manager Name">
+
+    <label>Select Players</label>
+    <div id="player-select-list" class="list"></div>
+
+    <button id="submit-team" class="btn" style="margin-top:12px">Submit Team</button>
+  </div>
+
+  <p id="team-msg" class="muted"></p>
+</section>
+
+    <section id="profile" class="page">
+      <h2>Player Dashboard</h2>
+      <div id="profile-card" class="card">
+        <div id="profile-photo" class="avatar">P</div>
+        <div>
+          <h3 id="player-name">Guest</h3>
+          <p id="player-info">Not logged in</p>
+          <button id="edit-profile" class="btn">Edit Profile</button>
+        </div>
+      </div>
+
+      <h3>Your Events</h3>
+      <ul id="player-events" class="list"></ul>
+
+      <h3>Performance</h3>
+      <div id="performance" class="card">
+        <p>No performance data yet.</p>
+      </div>
+    </section>
+<!-- Team Manager Page -->
+<section id="team-manager" class="page">
+  <h2>Team Manager Dashboard</h2>
+  <div id="manager-teams" class="card-grid"></div>
+</section>
+
+    <!-- Login Modal (simple simulated OTP) -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="close-modal" class="close">×</button>
+        <h3>Login with Phone (OTP simulated)</h3>
+        <label>Phone number</label>
+        <input id="phone" placeholder="01XXXXXXXXX" />
+        <button id="send-otp" class="btn">Send OTP</button>
+
+        <div id="otp-area" class="hidden">
+          <label>Enter OTP</label>
+          <input id="otp" placeholder="123456" />
+          <button id="verify-otp" class="btn">Verify</button>
+        </div>
+
+        <p id="modal-msg" class="muted"></p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© Rangpur Sports — Demo</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
